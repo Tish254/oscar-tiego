@@ -231,7 +231,7 @@ export interface Database {
           description: string;
           icon: string;
           display_order: number;
-          is_active: boolean;
+          is_published: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -241,7 +241,7 @@ export interface Database {
           description: string;
           icon: string;
           display_order?: number;
-          is_active?: boolean;
+          is_published?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -251,7 +251,36 @@ export interface Database {
           description?: string;
           icon?: string;
           display_order?: number;
-          is_active?: boolean;
+          is_published?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      site_content: {
+        Row: {
+          id: string;
+          key: string;
+          content_type: string;
+          value: string;
+          description: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          key: string;
+          content_type: string;
+          value: string;
+          description?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          key?: string;
+          content_type?: string;
+          value?: string;
+          description?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -285,3 +314,4 @@ export type Media = Tables<'media'>;
 export type PortfolioProject = Tables<'portfolio_projects'>;
 export type ProjectImage = Tables<'project_images'>;
 export type Service = Tables<'services'>;
+export type SiteContent = Tables<'site_content'>;
